@@ -1,96 +1,46 @@
 # randomvalue-js
 
-> Random Number Generator.
+A small npm package without dependencies that returns random numbers, integers and booleans. It uses `Math.random()`.
 
-# Install
+## Install
 
-`npm install randomvalue-js`
-
-# Usage
-
-```javascript
-var random = require("randomvalue-js");
-
-random(); // sample output → 0.6916960302530633
+```bash
+npm install randomvalue-js
 ```
 
-## Default Options
-
-the exported function takes an **params**
-
-- `min` : smallest possible value to return. defaults to 0.
-- `max` : largest possible value to return. defaults to 1.
+## Usage
 
 ```js
-var random = require("randomvalue-js");
+const random = require("randomvalue-js");
 
-// Default Random
-random();
+random(); // float from 0 up to 1, for example 0.6916960302530633
+random(2, 10); // float from 2 up to 10
 
-//Integer
-random.integer(); // example output -> 0, default min = 0 and max = 1
-//or
-random.integer(min, max);
-random.integer(2, 10);
-
-//Float
-random.float(); // example output -> 0.6916960302530633, default min = 0 and max = 1
-//or
-random.float(min, max);
-random.float(2, 10);
-
-//Boolean
-random.bool(); // example output -> true
+random.integer(2, 10); // integer from 2 to 9
+random.float(2, 10); // float from 2 up to 10
+random.bool(); // true or false
 ```
 
-#### Table of Contents
+## API
 
-- [Random](#random)
-  - [integer](#integer)
-  - [float](#float)
-  - [bool](#bool)
+| Function | Returns |
+| --- | --- |
+| `random(min, max)` | Float, same as `random.float` |
+| `random.float(min, max)` | Float |
+| `random.integer(min, max)` | Integer, rounded down |
+| `random.bool()` | Boolean |
 
-#### [random](https://github.com/transitive-bullshit/random/blob/e11a840a1cfe0f5bd9c43640f9645a0b28f61406/src/random.js#L47-L49)
+- `min` is inclusive and `max` is exclusive.
+- With no arguments, `min` is 0 and `max` is 1. `random.integer()` without arguments therefore always returns 0.
+- If only `min` is given, `max` is `min + 1`. If only `max` is given, `min` is `max - 1`.
+- An error is thrown if `max` is smaller than `min`.
 
-var random = require("random-np");
-random();
+## Status and limitations
 
-Type: `function ()`
+- Learning project from 2021. All code is in `index.js`.
+- To include the upper limit in `random.integer`, pass `max + 1`.
+- `Math.random()` is not cryptographically secure. Do not use this package for passwords, tokens or keys.
 
----
+## Credits
 
-#### [integer](https://github.com/transitive-bullshit/random/blob/e11a840a1cfe0f5bd9c43640f9645a0b28f61406/src/random.js#L152-L154)
-
-Samples a random integer, optionally specifying min and max values.
-
-Convence wrapper around `random.integer()`
-
-Type: `function (min, max): number`
-
-- `min` **[number](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)** (integer, inclusive) (optional, default `0`)
-- `max` **[number](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)** (integer, inclusive) (optional, default `1`)
-
----
-
-#### [float](https://github.com/transitive-bullshit/random/blob/e11a840a1cfe0f5bd9c43640f9645a0b28f61406/src/random.js#L138-L140)
-
-Samples a random floating point number, optionally specifying min and max values.
-
-Convence wrapper around `random.float()`
-
-Type: `function (min, max): number`
-
-- `min` **[number](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)** (float, inclusive) (optional, default `0`)
-- `max` **[number](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)** (float, exclusive) (optional, default `1`)
-
----
-
-#### [bool](https://github.com/transitive-bullshit/random/blob/e11a840a1cfe0f5bd9c43640f9645a0b28f61406/src/random.js#L181-L183)
-
-Samples a random boolean value.
-
-Convence wrapper around `random.bool()`
-
-Type: `function (): boolean`
-
----
+The function names and the original documentation are based on [random](https://github.com/transitive-bullshit/random) by transitive-bullshit.
